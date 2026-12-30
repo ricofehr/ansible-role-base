@@ -43,3 +43,8 @@ molecule in CI.
 - [pip resolves unpinned transitive dependencies] → same as the action; the direct tools are pinned.
 - [`ansible.posix` bump] → patch release, same module; consumers that install the role's
   requirements get 1.5.2 instead of 1.5.1.
+
+## Follow-ups
+
+- **Tag commits checked on every run.** The version column alone does not prove the commit; `git ls-remote --tags` of `refs/tags/<version>` (and its peeled `^{}` line) must equal the fallback commit, so a mistyped commit fails on every run instead of at the next Galaxy outage. It costs one request per collection to GitHub, which the fallback needs anyway.
+- **Dependabot.** Weekly updates for GitHub Actions, the pip-pinned lint tools and every other supported manifest; Galaxy collections have no Dependabot ecosystem, so they stay manual (with their fallback line).
