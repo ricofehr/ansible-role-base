@@ -1,0 +1,3 @@
+# The lint toolchain, for CI (.github/workflows/ansible-lint.yml) and local runs.
+ansible-core==2.22.1
+ansible-lint==26.11.1
